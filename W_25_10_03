@@ -1,0 +1,152 @@
+
+legyen fixScreen_vs
+legyen animatedTexture_fs => számok+robbanás
+
+lövedékek: sima + követő
+
+getDir(v:Vec2) : Float{
+	u=.normalize()
+	val cosA = acos(u)//0~pi
+	val sinA = asin(u)//-pi/2~pi/2
+	if(cosA*sinA != 0f){
+		return (sinA<0f?-1f:1f)*cosA
+	}
+	else if(sinA == 0f) return (cosA>0f?0f:2f)*pi/2f
+	else if(cosA == 0f) return (sinA>0f?1f:-1f)*pi/2f
+	else print("na ez meg hogy sikerült")
+	return 0f
+}
+
+követő:
+	var closest = null
+	if (it is Asteroid){
+		if(closest == null) closest = it
+		if(distance(bullet.position, it.position)<distance(bullet.position, closest.position)) closest = it
+	}
+	if (closest.scale.x>distance(bullet.position, closest.position)){
+		//collide
+		//create explotion
+		spawn.add(Explotion(Scene.explotionMesh).apply{
+			position = closest.position
+			scale = closest.scale
+		}
+		return false;
+	}
+	val reqDir = (closest.position+closest.velocity*dt)-bullet.position
+	var acc = (reqDir*maxVel-bullet.velocity)/dt
+	if(length(acc)>1f)acc = acc.normalize()
+	bullet.velocity.plusAssign(acc*dt)
+	roll = getDir(bullet.velocity)
+	position.plusAssign(Vec3(cos(bullet.roll),sin(bullet.roll),0f)*bullet.velocity)
+	return true
+	
+Asteroid:
+	if(it is Bullet){
+		val dirToBullet = asteroid.position-it.position
+		if (asteroid.scale.x>length(dirToBullet){
+			//collide
+			if (asteroid.scale.x<0.25){//smaller
+				scene.asteroidCnt -= asteroid.scale.x
+				return false;
+			}
+			
+			dirToBulletTan = dirToBullet.normalize().rotate(pi/2)
+			//delete +/ create two smaller one
+			spawn.add(Asteroid(Scene.asteroidMesh).apply{
+				position = asteroid.position + dirToBulletTan*asteroid.scale/1.95f
+				scale = asteroid.scale/2f
+				velocity = asteroid.velocity + dirToBulletTan*0.2f
+				roll = asteroid.roll
+			}
+			spawn.add(Asteroid(Scene.asteroidMesh).apply{
+				position = asteroid.position - dirToBulletTan*asteroid.scale/1.95f
+				scale = asteroid.scale/2f
+				velocity = asteroid.velocity - dirToBulletTan*0.2f
+				roll = asteroid.roll
+			}
+			return false;
+		}
+	}
+
+Scene.update
+	while (maxAsteroid - asteroidCnt >= nextAsteroidSize){
+		gameObjects.add(Asteroid(asteroidMesh).apply{
+			// make sure the asteroid isn't spawn in the screen			
+			val dir = random(Vec3(1f,1f,0f),Vec3(-1f,-1f,0f)).normalize
+			position = raider.camPos + random(Vec3(1.415f+nextAsteroidSize),Vec3(3f-nextAsteroidSize)).x*dir
+			scale = Vec3(nextAsteroidSize,nextAsteroidSize,0f)
+			velocity = random...
+			roll = random...
+			nextAsteroidSize = random...
+		}
+	}
+	
+raider:
+var spacePressed = False
+	if(keyPressed.contains("SPACE") && !spacePressed){
+		spacePressed  = True
+		switch(bulletType){
+		case simple:
+			if(bullets[0]>0){
+				bullets[0] -= 1
+				spawn.add(Bullet(Scene.bulletMesh).apply{
+				position = raider.position + Vec3(cos(raider.roll),sin(raider.roll),0f)*raider.scale.x*1.1f
+				scale = raider.scale/4f
+				velocity = raider.velocity + 
+				roll = asteroid.roll
+			}
+			}
+			break
+		case követő:
+			if(bullets[1]>0){
+				bullets[1] -= 1
+				spawn.add(Bullet(Scene.bulletMesh).apply{
+				position = raider.position + Vec3(cos(raider.roll),sin(raider.roll),0f)*raider.scale.x*1.1f
+				scale = asteroid.scale/2f
+				velocity = asteroid.velocity - dirToBulletTan*0.2f
+				roll = asteroid.roll
+			}
+			}
+			break
+		}
+
+
+
+
+
+teszt: percenkénti váltás: elvileg 1-2 napot fogja bírni
+mérés frissítése: 5-3.3/2=5-1.65=3.35=>jó
+
+4.2-3.5=>0.9-0.2=>2.7-0.6
+
+Kivonó:
+V1-R1-'-'
+V2-R1-'+'
+Vout-R2-'-'
+GND-R2-'+'
+
+Vout=(R2/R1)*(V2-V1)
+R2=3*R1
+
+
+Nem invertáló:
+Vin-'
+'-'-Vout
+
+OpAmp inputs:5v
+OnboardConverter to 3v3
+
+V2=Bat+ after OpAmp
+V1=3v3
+
+Converter board pins: 
+5v:		táp
+Bat+:	Battery positive
+CGND:	Common Ground
+Aout:	Analog output with 3*(Bat+-3.3v)
+
+components: 
+3v3 converter + 2 C
+OpAmp + 4 R
+2*4pin
+
