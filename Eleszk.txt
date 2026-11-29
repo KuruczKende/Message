@@ -1,0 +1,24 @@
+https://www.perplexity.ai/session/dc34f1fd-a8b1-4b63-a098-800472b6aab2
+
+Előreirányított PN diódában a kissebbségi töktéshordozók injektálása adja a diffúziós áramot.
+Félvezető relatív permittivitásaű:
+Elektronmobilitás:
+Elektron-diffúziós együttható
+Lyuk-diffúziós együttható
+Elektron élettartam(többségi töltéshordozó)
+Lyuk élettartam(többségi töltéshordozó)
+Elektron-diffúziós hossz: L{n} = sqrt(D{n}*tau{n})
+beépített feszültség PN átmenet eggyensúlyi belső potenciálja (Si-ben 0.6-0.8V)
+
+??V{j} Az átmenetre eső feszültség Gyakran V{j​} =V{bi​}−V; ez határozza meg W-t és E{max​}-ot.
+
+Diffúziós áram: Előreirányított PN dióda fő árama; kisebbségi hordozók diffúziójából származik.
+Rekombinációs áram: A kiürített rétegben rekombináló hordozók árama
+Generációs áram: Záróirányban a kiürített rétegben hő útján keletkező hordozópárok által okozott áram.
+Felszíni szivárgási áram: Felületi állapotok, szennyezés és peremhatások okozzák.
+Teljes szivárgási áram: Gyakran generációs + felszíni + egyéb kisebb komponensek összege.
+Lavinaáram: Nagy zárófeszültségnél, ütközési ionizáció miatt.
+Zener-áram: Zener diódánál a bontási régióban folyó áram; nem feltétlenül csak tunnellés.
+szaturációs (telítési) áram: a félvezető diódák (PN-átmenetek) záróirányú előfeszítésekor kialakuló áram. Kisebbségi töltéshordozók hozzák létre. 
+	A termikus generáció, diffúzióval a kiürített réteghez való mozgás, átsodródás
+	Mivel az áram nagyságát kizárólag az határozza meg, hogy mennyi töltéshordozó keletkezik a hőmérséklet hatására (és nem a rákapcsolt feszültség nagysága), az áram értéke telítődik (szaturálódik), és főként a hőmérséklettől függ.
